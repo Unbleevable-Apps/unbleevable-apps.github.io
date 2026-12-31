@@ -138,8 +138,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-bottom:
   .chip { font-size: 1.0625rem; }
   .tourgrid, .ask, .help { grid-template-columns: minmax(0, 1fr); }
   .film { padding-block: 5rem; }
-  .film .wide { display: none; }
-  .film .tall { display: block; margin-top: 2rem; }
+  .film video { margin-top: 2rem; }
   .stage { display: none; }
   .steps { padding: 4rem 0; display: grid; gap: 5rem; }
   .step { min-height: 0; flex-direction: column; align-items: flex-start; gap: 2rem; }
@@ -151,6 +150,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-bottom:
 }
 @media (max-width: 40rem) { .price { grid-template-columns: 1fr; } }
 @media (max-width: 34rem) {
+  .film .wide { display: none; }
+  .film .tall { display: block; }
   .grid { gap: 0.2rem; }
   .cell { height: 2.6rem; font-size: 0.875rem; }
   .monthly .cell { font-size: 0.75rem; }
