@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointy: use your credit card credits before they expire</title>
+<meta name="description" content="Pointy tracks your credit card credits, reminds you before they expire, and shows whether the annual fee is worth paying. No account and no bank login.">
+<!-- These four addresses are absolute. Change them if the site moves to its own domain. -->
+<link rel="canonical" href="https://unbleevable-apps.github.io/pointy/home/">
+<meta property="og:url" content="https://unbleevable-apps.github.io/pointy/home/">
+<meta property="og:image" content="https://unbleevable-apps.github.io/pointy/home/share.png">
+<meta name="twitter:image" content="https://unbleevable-apps.github.io/pointy/home/share.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pointy: use your card credits before they expire">
+<meta property="og:description" content="Track every credit, get reminded in time, and know if the annual fee is worth it.">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="pointy.css">
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="wrap bar">
+    <div class="name"><img src="logo.png" alt="" width="40" height="40">Pointy</div>
+    <nav aria-label="Page"><a href="#price">Price</a><a href="#help">Help and contact</a></nav>
+  </div>
+  <div class="wrap">
+    <h1>Use your card credits before they expire</h1>
+    <div class="intro">
+      <p>Pointy keeps track of the credits that come with your credit cards, reminds you in time, and shows whether each annual fee is worth paying.</p>
+      <!-- After release, replace the span with the App Store badge linking to https://apps.apple.com/app/id6854414239 -->
+      <div class="get"><span class="soon">Coming soon to the App Store</span><a href="#android">Test it on Android</a></div>
+    </div>
+  </div>
+  <div class="pile" id="pile" aria-hidden="true"></div>
+  <p class="wrap tally" id="tally" aria-hidden="true"></p>
+</header>
+
+<main>
+<section class="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <h2 id="film-title" class="big">Dinner’s over. Which card do you use?</h2>
+    <video class="wide" src="ad-wide.mp4" poster="ad-wide.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A 27-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
+    <video class="tall" src="ad-tall.mp4" poster="ad-tall.webp" width="1080" height="1920" controls playsinline preload="none" aria-label="A 27-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
+  </div>
+</section>
+
+<section class="tour" aria-label="What Pointy does">
+  <div class="wrap tourgrid">
+    <ol class="steps">
+    <li class="step">
+      <div class="phone small"><img src="screen-home.webp" width="720" height="1564" loading="lazy" alt="Pointy's home screen: $220 expires by March 31, with each credit listed below."></div>
+      <div><h2>See what you’re about to lose</h2><p>Every credit on every card, sorted by the day it runs out. Swipe one when you’ve used it.</p></div>
+    </li>
+    <li class="step">
+      <div class="phone small"><img src="screen-lock.webp" width="720" height="1564" loading="lazy" alt="A phone lock screen with a Pointy reminder: Dining Credit expires tomorrow, $25 left on Travel Card."></div>
+      <div><h2>Get told while there’s still time</h2><p>Credit reminders come 14, 7, 3 or 1 days ahead. You pick which, and the time of day.</p></div>
+    </li>
+    <li class="step">
+      <div class="phone small"><img src="screen-fee.webp" width="720" height="1564" loading="lazy" alt="Annual fee review: $1,020 in credits used against an $895 fee."></div>
+      <div><h2>Decide on the fee before you pay it</h2><p>Pointy adds up the credits you used and compares them with the annual fee, so you can keep, downgrade or cancel.</p></div>
+    </li>
+    <li class="step">
+      <div class="phone small"><img src="screen-certs.webp" width="720" height="1564" loading="lazy" alt="Certificates list: a Marriott free night has 30 days left."></div>
+      <div><h2>Don’t forget the free nights</h2><p>Hotel nights, companion fares and vouchers have dates too. The next one to expire stays on top.</p></div>
+    </li>
+    </ol>
+    <div class="stage" aria-hidden="true"><div class="phone"><img src="screen-home.webp" width="720" height="1564" alt="" class=on><img src="screen-lock.webp" width="720" height="1564" alt=""><img src="screen-fee.webp" width="720" height="1564" alt=""><img src="screen-certs.webp" width="720" height="1564" alt=""></div></div>
+  </div>
+</section>
+
+<section class="wrap year" aria-labelledby="year-title">
+  <h2 id="year-title" class="big">One card can have 19 deadlines</h2>
+  <p class="lede">This example card comes with $1,500 in credits a year, split four ways. Whatever you don’t use by each deadline is gone. Drag the date to see it add up.</p>
+  <div class="chart" id="chart" style="--at:63.3%;--shift:-50%">
+    <div class="today" aria-hidden="true"><span class="flag">Aug 20</span></div>
+    <div class="grid months" aria-hidden="true"><span>J<i>an</i></span><span>F<i>eb</i></span><span>M<i>ar</i></span><span>A<i>pr</i></span><span>M<i>ay</i></span><span>J<i>un</i></span><span>J<i>ul</i></span><span>A<i>ug</i></span><span>S<i>ep</i></span><span>O<i>ct</i></span><span>N<i>ov</i></span><span>D<i>ec</i></span></div>
+    <p class="row"><b>Streaming credit <span>$25 every month</span></b></p>
+    <div class="grid monthly" aria-hidden="true"><div class="cell gone" style="grid-column:span 1" data-end="1" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="2" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="3" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="4" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="5" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="6" data-amount="25"><b>$25</b></div><div class="cell gone" style="grid-column:span 1" data-end="7" data-amount="25"><b>$25</b></div><div class="cell" style="grid-column:span 1" data-end="8" data-amount="25"><b>$25</b></div><div class="cell" style="grid-column:span 1" data-end="9" data-amount="25"><b>$25</b></div><div class="cell" style="grid-column:span 1" data-end="10" data-amount="25"><b>$25</b></div><div class="cell" style="grid-column:span 1" data-end="11" data-amount="25"><b>$25</b></div><div class="cell" style="grid-column:span 1" data-end="12" data-amount="25"><b>$25</b></div></div>
+    <p class="row"><b>Dining credit <span>$100 every quarter</span></b></p>
+    <div class="grid" aria-hidden="true"><div class="cell gone" style="grid-column:span 3" data-end="3" data-amount="100"><b>$100</b></div><div class="cell gone" style="grid-column:span 3" data-end="6" data-amount="100"><b>$100</b></div><div class="cell" style="grid-column:span 3" data-end="9" data-amount="100"><b>$100</b></div><div class="cell" style="grid-column:span 3" data-end="12" data-amount="100"><b>$100</b></div></div>
+    <p class="row"><b>Hotel credit <span>$300 twice a year</span></b></p>
+    <div class="grid" aria-hidden="true"><div class="cell gone" style="grid-column:span 6" data-end="6" data-amount="300"><b>$300</b></div><div class="cell" style="grid-column:span 6" data-end="12" data-amount="300"><b>$300</b></div></div>
+    <p class="row"><b>Airline fee credit <span>$200 every year</span></b></p>
+    <div class="grid" aria-hidden="true"><div class="cell" style="grid-column:span 12" data-end="12" data-amount="200"><b>$200</b></div></div>
+
+    <input type="range" id="day" min="1" max="365" value="232" aria-label="Date" aria-describedby="sum" hidden>
+  </div>
+  <p class="sum" id="sum">By August 20, you could have lost $675 of the $1,500.</p>
+  <p class="after">Pointy comes with 20 U.S. cards and their credits already set up. You can add any other card yourself.</p>
+</section>
+
+<section class="private" aria-labelledby="private-title">
+  <div class="wrap">
+    <h2 id="private-title">No account.<br>No bank login.<br>No ads.<br>No tracking.</h2>
+    <p>What you enter stays on your phone. You can save a backup file whenever you like, and the <a href="../privacy.html">privacy policy</a> has the details.</p>
+  </div>
+</section>
+
+<section class="price" id="price" aria-label="Price">
+  <div><h2>Free</h2><p>Track two active cards for as long as you like, with every feature.</p></div>
+  <div><h2>$9.99</h2><p>Pay once and add as many cards as you have. There is no subscription.</p></div>
+</section>
+
+<section class="wrap ask" id="android">
+  <h2 class="big">Help us test Pointy on Android</h2>
+  <div>
+    <p>We need people with Android phones to install Pointy from Google Play, keep it for two weeks, and open it now and then. It’s free, and we’ll never ask for a card number.</p>
+    <a class="button" href="mailto:pointy.support@gmail.com?subject=Test%20Pointy%20on%20Android&amp;body=The%20Gmail%20address%20I%20use%20with%20Google%20Play%3A%20">Email us to join</a>
+    <p class="fine">Send the Gmail address you use with Google Play. We use it only to invite you to the test.</p>
+  </div>
+</section>
+
+<section class="wrap help" id="help">
+  <div>
+    <h2>Help and contact</h2>
+    <p>Email <a href="mailto:pointy.support@gmail.com">pointy.support@gmail.com</a>. Tell us your phone model and the app version shown at the bottom of Settings. Please don’t send card numbers.</p>
+  </div>
+  <div>
+  <details><summary>I’m not getting reminders</summary><p>Open Settings in Pointy and check that reminders are on. If Pointy says notifications are off, allow them in your phone’s settings. Credits that follow your card year also need the card’s opening date before Pointy can remind you.</p></details>
+  <details><summary>A credit’s amount or terms look wrong</summary><p>Card issuers change benefits often. Your issuer’s terms always apply. You can edit a credit yourself from its page, and an email telling us what changed helps us fix it for everyone.</p></details>
+  <details><summary>My card isn’t in the list</summary><p>You can add any card by hand with its name, annual fee and credits.</p></details>
+  <details><summary>Does Pointy connect to my bank?</summary><p>No. You log what you use, and Pointy never asks for a card number or bank login.</p></details>
+  <details><summary>I paid for unlimited cards. How do I get them back on a new phone?</summary><p>Sign in to the App Store or Google Play with the account you bought them with. In Pointy, open Settings, choose Unlimited cards, then Restore purchase. A purchase from one store doesn’t carry over to the other.</p></details>
+  <details><summary>How do I move my cards to a new phone?</summary><p>On your old phone, go to Settings and choose Export backup. Save the file or send it to yourself, then choose Import backup on the new phone. Importing replaces everything in the app on that phone.</p></details>
+  <details><summary>How do I delete my data?</summary><p>Delete a card to remove its credits and usage history, or delete the app to remove everything it stored on your phone. Backup files you exported are separate, so delete those where you saved them.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Site"><a href="../privacy.html">Privacy policy</a><a href="../">Pointy help</a><a href="../../">Unbleevable Apps</a></nav>
+  <p>Pointy is not affiliated with or endorsed by any card issuer. Card and benefit names belong to their owners. Benefits can change, so check your issuer’s terms.</p>
+</footer>
+
+<script>
+(function () {
+  var input = document.getElementById('day'), chart = document.getElementById('chart'), sum = document.getElementById('sum');
+  var flag = chart.querySelector('.flag'), cells = [].slice.call(chart.querySelectorAll('.cell'));
+  function show() {
+    var date = new Date(2027, 0, +input.value), month = date.getMonth(), days = new Date(2027, month + 1, 0).getDate();
+    var at = (month + (date.getDate() - 1) / days) / 12, lost = 0;
+    cells.forEach(function (c) {
+      var gone = +c.dataset.end <= month;
+      c.classList.toggle('gone', gone);
+      if (gone) lost += +c.dataset.amount;
+    });
+    chart.style.setProperty('--at', at * 100 + '%');
+    chart.style.setProperty('--shift', -(8 + at * 84) + '%');
+    flag.textContent = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    var long = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    input.setAttribute('aria-valuetext', long);
+    sum.textContent = lost
+      ? 'By ' + long + ', you could have lost $' + lost.toLocaleString('en-US') + ' of the $1,500.'
+      : 'On ' + long + ', all $1,500 is still there to use.';
+  }
+  input.hidden = false;
+  input.addEventListener('input', show);
+  show();
+})();
+</script>
+<script src="pointy.js"></script>
+</body>
+</html>
