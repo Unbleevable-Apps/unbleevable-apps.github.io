@@ -47,8 +47,8 @@ a.store:hover{background:#1B2136}
 <style>
 .top{position:absolute;inset:0 0 auto;z-index:3}
 .top .in{display:flex;align-items:center;gap:28px;min-height:76px}
-.brand{display:flex;align-items:center;gap:10px;font:600 21px Hahmlet,serif;text-decoration:none;margin-right:auto}
-.brand img{width:34px;height:34px;border-radius:8px}
+.brand{display:flex;align-items:center;min-height:48px;margin-right:auto}
+.brand img{display:block;width:auto;height:36px}
 .top nav{display:flex;gap:26px}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline}
 .hero{position:relative;background:linear-gradient(#0D1A38,var(--blue));overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);column-gap:40px;align-items:center;min-height:min(800px,100svh);padding:56px 0 20px}
@@ -80,7 +80,7 @@ a.store:hover{background:#1B2136}
  .mail{order:2;margin-inline:auto}.eta{order:3;margin-top:24px;min-height:128px}
 }
 </style>
-<header class="top"><div class="in"><a class="brand" href="#top"><img src="art/icon.png" alt="">Postello</a><nav aria-label="Page"><a href="#write">Writing</a><a href="#price">Price</a><a href="https://unbleevable-apps.github.io/postello/">Help</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="#top"><img src="art/wordmark-cream.svg" width="704" height="171" alt="Postello"></a><nav aria-label="Page"><a href="#write">Writing</a><a href="#price">Price</a><a href="https://unbleevable-apps.github.io/postello/">Help</a></nav></div></header>
 <main id="top">
 <style>
 .film{background:linear-gradient(var(--night),#0D1A38)}
@@ -244,6 +244,7 @@ dt{font:600 21px/1.35 Hahmlet,serif}dd{margin:4px 0 0;max-width:34em}
 
 <style>
 .end{position:relative;background:linear-gradient(var(--morning),#FAF5E4 62%);padding:clamp(30px,5vw,60px) 0 0;text-align:center}
+.mark2{display:block;width:min(340px,72%);height:auto;margin:0 auto clamp(28px,4vw,44px)}
 .end h2{max-width:15em;margin-inline:auto}
 .end .stores{justify-content:center;margin-top:26px}
 .meadow{height:clamp(120px,15vw,190px);margin-top:44px;background:url(art/paper-meadow-foot.webp) bottom center/auto 100% repeat-x}
@@ -253,7 +254,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 footer span{margin-left:auto}footer small{width:100%;line-height:1.45;font-size:14px;opacity:.9}
 @media(max-width:700px){footer span{margin-left:0;width:100%}}
 </style>
-<section class="end"><div class="in"><h2>Who have you been meaning to write to?</h2><ul class="stores"><li><div class="store" data-store><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><path d="M8 5h6" stroke-linecap="round"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></div></li><li><div class="store"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><circle cx="11" cy="5.5" r="1" fill="currentColor"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming later to</small><b>Google Play</b></span></div></li></ul></div><div class="meadow"></div></section>
+<section class="end"><div class="in"><img class="mark2" src="art/wordmark-ink.svg" width="704" height="171" loading="lazy" alt="Postello"><h2>Who have you been meaning to write to?</h2><ul class="stores"><li><div class="store" data-store><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><path d="M8 5h6" stroke-linecap="round"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></div></li><li><div class="store"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><circle cx="11" cy="5.5" r="1" fill="currentColor"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming later to</small><b>Google Play</b></span></div></li></ul></div><div class="meadow"></div></section>
 <footer><div class="in"><a href="https://unbleevable-apps.github.io/postello/">Help and contact</a><a href="https://unbleevable-apps.github.io/postello/privacy.html">Privacy</a><a href="mailto:postello.support@gmail.com">postello.support@gmail.com</a><span>Made by Unbleevable Apps</span><small>The people and places in the film were made with AI.</small><small>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</small></div></footer>
 </div>
 </main>
