@@ -12,16 +12,40 @@
   steps.forEach(function (s) { seen.observe(s); });
 })();
 
-// The film has sound, so it starts only when asked. Phones get the tall version.
+// A short silent loop plays by itself. The whole film has sound, so it starts only when asked. Phones get the tall versions.
 (function () {
-  var film = document.getElementById('film'), button = document.getElementById('watch');
-  button.addEventListener('click', function () {
-    [].forEach.call(film.querySelectorAll('video'), function (v) {
-      if (getComputedStyle(v).display === 'none') return;
-      film.classList.add('on'); button.hidden = true; dispatchEvent(new Event('resize')); v.controls = true; v.focus();
-      var p = v.play(); if (p) p.catch(function () {});
+  var box = document.getElementById('film'), watch = document.getElementById('watch'), hold = document.getElementById('hold'), icon = hold.querySelector('path');
+  var loops = [].slice.call(box.querySelectorAll('.loop')), films = [].slice.call(box.querySelectorAll('video:not(.loop)')), net = navigator.connection;
+  var wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(net && net.saveData), seen = false;
+  function shown(v) { return getComputedStyle(v).display !== 'none'; }
+  function show() {
+    var on = loops.some(function (v) { return !v.paused; });
+    icon.setAttribute('d', on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M4 2l10 6-10 6z');
+    hold.setAttribute('aria-label', on ? 'Pause the moving picture' : 'Play the moving picture');
+  }
+  function run() {
+    loops.forEach(function (v) {
+      if (!(wanted && seen && shown(v))) return v.pause();
+      var p = v.play(); if (p) p.catch(show);
+    });
+  }
+  function open(on) { box.classList.toggle('on', on); run(); dispatchEvent(new Event('resize')); }
+  loops.forEach(function (v) { v.onplay = v.onpause = show; });
+  hold.addEventListener('click', function () { wanted = !loops.some(function (v) { return !v.paused; }); run(); });
+  watch.addEventListener('click', function () {
+    var v = films.filter(shown)[0];
+    open(true); v.controls = true; v.currentTime = 0; v.focus({ preventScroll: true });
+    var p = v.play(); if (p) p.catch(function () {});
+  });
+  films.forEach(function (v) {
+    v.addEventListener('ended', function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+      v.controls = false; open(false); watch.focus({ preventScroll: true });
     });
   });
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }, { threshold: 0.25 }).observe(box);
+  matchMedia('(max-width: 34rem)').addEventListener('change', function () { if (!box.classList.contains('on')) run(); });
 })();
 
 // The hero: credits fall and pile up. Each one is a row of circles held at fixed distances. Tap one to use it, or throw it with a mouse.

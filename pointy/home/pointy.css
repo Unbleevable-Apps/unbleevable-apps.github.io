@@ -45,7 +45,10 @@ h1 { font-size: clamp(3rem, 5.5vw, 5.25rem); line-height: 0.94; letter-spacing: 
 .film video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #0e1422; }
 .film .tall { display: none; }
 #watch { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0 1.5rem; border: 0; border-radius: 99rem; background: var(--sun); color: #162254; font: 700 1.125rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; cursor: pointer; }
-#watch[hidden] { display: none; }
+.film .loop { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+#hold { position: absolute; right: 1rem; bottom: 1.875rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: rgb(22 34 84 / 0.75); color: #fff; cursor: pointer; }
+#hold:hover { background: #162254; }
+.film.on .loop, .film.on #watch, .film.on #hold { display: none; }
 #watch:hover { background: #fff; }
 .pile { flex: 1; min-height: 12rem; pointer-events: none; }
 .chip { position: absolute; top: 0; left: 0; display: grid; place-items: center; font: 400 1.25rem/1 var(--display); white-space: nowrap; pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none; will-change: transform; border-radius: 0.7rem;
@@ -154,6 +157,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-bottom:
   .film .wide { display: none; }
   .film .tall { display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
   .film.on .tall { aspect-ratio: 9 / 16; }
+  .film.on .tall.loop { display: none; }
+  #watch { bottom: 1rem; min-height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
+  #hold { top: 0.75rem; right: 0.75rem; bottom: auto; }
   .stores { flex-wrap: nowrap; gap: 0.5rem; }
   .store { flex: 1 1 auto; min-width: 0; gap: 0.5rem; padding-inline: 0.6rem; white-space: nowrap; }
   .store svg { width: 18px; height: 30px; flex: none; }
