@@ -33,7 +33,7 @@ img { display: block; max-width: 100%; height: auto; }
 .name img { width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; }
 .bar nav { display: flex; gap: 1.5rem; }
 .bar a { font-size: 1rem; font-weight: 600; padding-block: 0.35rem; }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: 1.5rem 1rem; }
+.intro { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: 1.5rem 1rem; }
 h1 { font-size: clamp(3rem, 5.5vw, 5.25rem); line-height: 0.94; letter-spacing: -0.04em; }
 .words p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
 .stores { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
@@ -154,7 +154,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-bottom:
   .film .wide { display: none; }
   .film .tall { display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
   .film.on .tall { aspect-ratio: 9 / 16; }
-  .store { flex: 1; min-width: 0; padding-inline: 0.75rem; }
+  .stores { flex-wrap: nowrap; gap: 0.5rem; }
+  .store { flex: 1 1 auto; min-width: 0; gap: 0.5rem; padding-inline: 0.6rem; white-space: nowrap; }
+  .store svg { width: 18px; height: 30px; flex: none; }
   .store b { font-size: 1.0625rem; } .store small { font-size: 0.75rem; }
   .grid { gap: 0.2rem; }
   .cell { height: 2.6rem; font-size: 0.875rem; }
@@ -167,3 +169,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-bottom:
 @media (prefers-reduced-motion: no-preference) { .cell { transition: background-color 0.15s, color 0.15s; } }
 @media (prefers-reduced-motion: no-preference) { .stage .phone img { transition: opacity 0.35s; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 25.5rem) {
+  .bar { column-gap: 0.75rem; }
+  .bar nav { gap: 0.9rem; }
+  .bar a { font-size: 0.9375rem; }
+}
+@media (max-width: 21.5rem) {
+  .stores { flex-wrap: wrap; }
+}
