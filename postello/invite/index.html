@@ -5,43 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>A friend request on Postello</title>
+<title>A friend request on Dearmaro</title>
 <meta name="description" content="Slow letters for people you know.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Postello">
-<meta property="og:title" content="A friend request on Postello">
+<meta property="og:site_name" content="Dearmaro">
+<meta property="og:title" content="A friend request on Dearmaro">
 <meta property="og:description" content="Slow letters for people you know.">
 <meta property="og:url" content="https://unbleevable-apps.github.io/postello/invite/">
 <meta property="og:image" content="https://unbleevable-apps.github.io/postello/invite/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two sealed envelopes joined by a thread under a night sky">
+<meta name="theme-color" content="#BFE6E6">
+<link rel="icon" href="../logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: #070B18; color: #EDE6D6; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 32px 24px; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(#BFE6E6, #EDF7F5 420px) no-repeat #EDF7F5; color: #0B3B4A; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 32px 24px; }
 main { width: 100%; max-width: 400px; }
 h1 { font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
-p { margin: 0 0 24px; color: #A9B4CF; }
-.code { font: 24px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .06em; background: #F1E8D5; color: #1B2136; border-radius: 6px; padding: 20px; text-align: center; margin: 0 0 16px; user-select: all; -webkit-user-select: all; }
+p { margin: 0 0 24px; color: #37606B; }
+.code { border: 1px solid #C9DEDD; font: 24px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .06em; background: #fff; color: #0B3B4A; border-radius: 6px; padding: 20px; text-align: center; margin: 0 0 16px; user-select: all; -webkit-user-select: all; }
 a.button, button { display: block; width: 100%; min-height: 50px; border-radius: 6px; font-family: inherit; font-size: 17px; font-weight: 600; line-height: 48px; text-align: center; text-decoration: none; cursor: pointer; margin: 0 0 12px; padding: 0; }
-a.button { background: #EDE6D6; color: #1B2136; border: 0; }
-button { background: #121A30; color: #EDE6D6; border: 1px solid #26314F; }
-:focus-visible { outline: 2px solid #F2B46B; outline-offset: 3px; }
-small { display: block; margin-top: 24px; font-size: 14px; color: #A9B4CF; }
+a.button { background: #14748B; color: #fff; border: 0; }
+button { background: #fff; color: #0B3B4A; border: 1px solid #C9DEDD; }
+:focus-visible { outline: 3px solid #B93C27; outline-offset: 3px; }
+small { display: block; margin-top: 24px; font-size: 14px; color: #37606B; }
+.mark { display: block; height: 30px; width: auto; margin: 0 0 28px; }
 [hidden] { display: none; }
 </style>
 </head>
 <body>
 <main>
+<img class="mark" src="../wordmark.svg" width="921" height="162" alt="Dearmaro">
 <div id="ok" hidden>
 <h1 id="title">You have a friend request</h1>
-<p id="lead">Someone you know wants to send you slow letters on Postello. A letter takes as long as the distance between you.</p>
+<p id="lead">Someone you know wants to send you slow letters on Dearmaro. A letter takes as long as the distance between you.</p>
 <div class="code" id="code"></div>
-<a class="button" id="open">Open in Postello</a>
+<a class="button" id="open">Open in Dearmaro</a>
 <button id="copy" type="button">Copy code</button>
-<small>Don't have the app yet? Postello is coming to the App Store. Keep this message, then open the link again or enter the code under Friends. <span id="days">Invitations last 7 days.</span></small>
+<small>Don't have the app yet? Dearmaro is coming to the App Store. Keep this message, then open the link again or enter the code under Friends. <span id="days">Invitations last 7 days.</span></small>
 </div>
 <div id="bad">
 <h1>This link is incomplete</h1>
@@ -58,9 +62,9 @@ function show() {
   document.getElementById('bad').hidden = ok;
   if (!ok) return;
   if (letter) {
-    document.title = 'A letter is waiting for you on Postello';
+    document.title = 'A letter is waiting for you on Dearmaro';
     document.getElementById('title').textContent = 'A letter is waiting for you';
-    document.getElementById('lead').textContent = 'Someone you know wrote it and sealed it. Accept in Postello to become friends, and it is yours to open.';
+    document.getElementById('lead').textContent = 'Someone you know wrote it and sealed it. Accept in Dearmaro to become friends, and it is yours to open.';
     document.getElementById('days').textContent = 'The letter waits for 30 days.';
   }
   document.getElementById('code').textContent = code.slice(0, 5) + '-' + code.slice(5);

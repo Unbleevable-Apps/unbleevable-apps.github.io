@@ -1,0 +1,17 @@
+@font-face{font-family:Hahmlet;src:url(home/art/hahmlet.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(home/art/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--sky:#BFE6E6;--foam:#E6F5F2;--deep:#0C4C5E;--ink:#0B3B4A;--soft:#37606B;color-scheme:only light}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{margin:0;background:linear-gradient(var(--sky),var(--foam) 420px);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+.in{width:min(720px,100% - 40px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;min-height:76px}.brand img{display:block;height:36px;width:auto}
+h1,h2{font-family:Hahmlet,Georgia,serif;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,48px);margin:36px 0 8px}h1+p{margin:0 0 28px;color:var(--soft)}
+h2{font-size:24px;margin:38px 0 8px}
+p{margin:0 0 14px;text-wrap:pretty}ul{padding-left:20px;margin:0 0 14px}li{margin:0 0 10px}
+.card{background:#fff;border-radius:8px;padding:22px 24px 10px}
+a{color:#0F6377;text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #B93C27;outline-offset:3px;border-radius:4px}
+main{padding-bottom:64px}
+footer{background:var(--deep);padding:22px 0 30px}footer .in{display:flex;flex-wrap:wrap;gap:4px 28px}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
