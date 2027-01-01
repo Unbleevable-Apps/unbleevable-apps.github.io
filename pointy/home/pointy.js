@@ -12,12 +12,14 @@
   steps.forEach(function (s) { seen.observe(s); });
 })();
 
-// "Watch the film" goes to the film that fits the screen and starts it.
+// The film has sound, so it starts only when asked. Phones get the tall version.
 (function () {
-  var link = document.getElementById('watch');
-  if (link) link.addEventListener('click', function () {
-    [].forEach.call(document.querySelectorAll('.film video'), function (v) {
-      if (getComputedStyle(v).display !== 'none') { var p = v.play(); if (p) p.catch(function () {}); }
+  var film = document.getElementById('film'), button = document.getElementById('watch');
+  button.addEventListener('click', function () {
+    [].forEach.call(film.querySelectorAll('video'), function (v) {
+      if (getComputedStyle(v).display === 'none') return;
+      film.classList.add('on'); button.hidden = true; dispatchEvent(new Event('resize')); v.controls = true; v.focus();
+      var p = v.play(); if (p) p.catch(function () {});
     });
   });
 })();
@@ -32,7 +34,8 @@
 
   function measure() { W = hero.clientWidth; floor = pile.offsetTop + pile.offsetHeight; }
   measure();
-  credits = credits.slice(0, W < 832 ? 9 : 14);
+  if (W > 1700) credits = credits.concat([['$40 hotel', 40], ['$25 rides', 25], ['$120 travel', 120], ['$12 news', 12], ['Free bag', 0], ['$30 pharmacy', 30], ['$80 concerts', 80], ['Guest pass', 0]]);
+  credits = credits.slice(0, W < 832 ? 9 : W > 1700 ? 22 : 14);
   credits.forEach(function (c, i) {
     var el = document.createElement('div');
     el.className = 'chip ' + 'abc'[i % 3];

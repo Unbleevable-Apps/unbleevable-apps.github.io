@@ -24,12 +24,21 @@
     <div class="name"><img src="logo.png" alt="" width="40" height="40">Pointy</div>
     <nav aria-label="Page"><a href="#price">Price</a><a href="#help">Help and contact</a></nav>
   </div>
-  <div class="wrap">
-    <h1>Use your card credits before they expire</h1>
-    <div class="intro">
+  <div class="wrap intro">
+    <div class="words">
+      <h1>Use your card credits before they expire</h1>
       <p>Pointy keeps track of the credits that come with your credit cards, reminds you in time, and shows whether each annual fee is worth paying.</p>
-      <!-- After release, replace the span with the App Store badge linking to https://apps.apple.com/app/id6854414239 -->
-      <div class="get"><span class="soon">Coming soon to the App Store</span><a href="#film" id="watch">Watch the film</a><a href="#android">Test it on Android</a></div>
+      <!-- After release, replace each store button with the official badge. App Store link: https://apps.apple.com/app/id6854414239 -->
+      <ul class="stores">
+        <li class="store"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><path d="M8 5h6"/><path d="M8 31h6"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></li>
+        <li class="store"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><circle cx="11" cy="5.5" r="1" fill="currentColor" stroke="none"/><path d="M8 31h6"/></svg><span><small>Coming later to</small><b>Google Play</b></span></li>
+      </ul>
+      <p class="test"><a href="#android">Help us test it on Android</a></p>
+    </div>
+    <div class="film" id="film">
+      <video class="wide" src="ad-wide.mp4" poster="ad-wide.webp" width="1920" height="1080" playsinline preload="none" aria-label="A 33-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
+      <video class="tall" src="ad-tall.mp4" poster="ad-tall.webp" width="810" height="1440" playsinline preload="none" aria-label="A 33-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
+      <button id="watch" type="button"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M0 0l16 9L0 18z"/></svg>Watch the film</button>
     </div>
   </div>
   <div class="pile" id="pile" aria-hidden="true"></div>
@@ -37,14 +46,6 @@
 </header>
 
 <main>
-<section class="film" id="film" aria-labelledby="film-title">
-  <div class="wrap">
-    <h2 id="film-title" class="big">Dinner’s over. Which card do you use?</h2>
-    <video class="wide" src="ad-wide.mp4" poster="ad-wide.webp" width="1920" height="1080" controls playsinline preload="none" aria-label="A 33-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
-    <video class="tall" src="ad-tall.mp4" poster="ad-tall.webp" width="810" height="1440" controls playsinline preload="none" aria-label="A 33-second film with music. At a restaurant, a woman can’t choose between four cards. A Pointy reminder says her $25 dining credit expires tomorrow, so she pays with that card."></video>
-  </div>
-</section>
-
 <section class="tour" aria-label="What Pointy does">
   <div class="wrap tourgrid">
     <ol class="steps">
