@@ -90,16 +90,19 @@ a.store:hover{background:#1B2136}
 .play{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 26px 60px #02040ca0}
 .play video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#F6DCCB}
 .play button{position:absolute;inset:0;display:grid;place-items:end center;padding:0 0 3.2%;border:0;background:none;cursor:pointer}
-.play button[hidden]{display:none}
+.play [hidden]{display:none}
+.play #loop{position:absolute;inset:0;height:100%;object-fit:cover}
+.play #hold{inset:auto 14px 14px auto;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#0D1A38b8;color:#fff}
+.play #hold:hover{background:#0D1A38}
 .play span{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 26px 0 22px;border-radius:30px;background:var(--ink);color:#fff;font-weight:600;font-size:18px;box-shadow:0 8px 24px #1b213650}
 .play button:hover span{background:#2B3454}
 @media(max-width:900px){.film .in{grid-template-columns:minmax(0,1fr);min-height:0;padding:92px 0 56px;gap:24px}.film .txt{display:contents}.film h1+p{order:2;margin:0}.film .stores{order:3}.play{order:1}.play span{min-height:44px;padding:0 20px 0 16px;font-size:16px}}
 </style>
 <section class="film"><div class="in">
 <div class="txt"><h1>Letters that take the time a journey takes</h1>
-<p>Postello is an iPhone app for writing to people you know. The farther apart you are, the longer your letter travels.</p>
+<p>Postello is an app for writing to people you know. The farther apart you are, the longer your letter travels.</p>
 <ul class="stores"><li><div class="store" data-store><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><path d="M8 5h6" stroke-linecap="round"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></div></li><li><div class="store"><svg width="22" height="36" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="20" height="34" rx="4.5"/><circle cx="11" cy="5.5" r="1" fill="currentColor"/><path d="M8 31h6" stroke-linecap="round"/></svg><span><small>Coming later to</small><b>Google Play</b></span></div></li></ul></div>
-<div class="play"><video id="film" playsinline preload="none" poster="art/film.webp" width="1280" height="720" aria-label="A 60-second film with music and no speech. Alex, in San Francisco, writes a letter at night. A paper plane carries it across the Pacific for six days. Mina finds it in Seoul one morning, laughs and writes back."><source src="art/film.mp4" type="video/mp4"></video><button id="play" type="button"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9L1 19z" fill="currentColor"/></svg>Watch the film</span></button></div>
+<div class="play"><video id="film" playsinline preload="none" poster="art/film.webp" width="1280" height="720" aria-label="A 60-second film with music and no speech. Alex, in San Francisco, writes a letter at night. A paper plane carries it across the Pacific for six days. Mina finds it in Seoul one morning, laughs and writes back."><source src="art/film.mp4" type="video/mp4"></video><video id="loop" muted loop playsinline preload="none" poster="art/film-loop.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="art/film-loop.mp4" type="video/mp4"></video><button id="play" type="button"><span><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9L1 19z" fill="currentColor"/></svg>Watch the film</span></button><button id="hold" type="button" aria-label="Play the moving picture" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div>
 </div></section>
 
 <section class="hero"><div class="in">
@@ -318,8 +321,25 @@ if (STORE) for (const d of document.querySelectorAll('[data-store]')) {
   a.className = 'store'; a.href = STORE; a.innerHTML = d.innerHTML; a.querySelector('small').textContent = 'Get it on the'; d.replaceWith(a);
 }
 
-/* ---------- the film: sound on, so it starts only when asked ---------- */
-$('play').onclick = () => { const v = $('film'); $('play').hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
+/* ---------- the film: a silent loop plays by itself, the whole film with music starts when asked ---------- */
+{
+  const film = $('film'), loop = $('loop'), play = $('play'), hold = $('hold'), icon = hold.querySelector('path');
+  let wanted = !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData, seen = false, watching = false;
+  const show = () => {
+    const on = !loop.paused;
+    icon.setAttribute('d', on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M4 2l10 6-10 6z');
+    hold.setAttribute('aria-label', on ? 'Pause the moving picture' : 'Play the moving picture');
+    hold.hidden = watching;
+  };
+  const run = () => { if (wanted && seen && !watching) loop.play().catch(show); else loop.pause(); };
+  loop.onplay = loop.onpause = show;
+  hold.onclick = () => { wanted = loop.paused; run(); };
+  new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; run(); }, { threshold: .25 }).observe(loop.parentElement);
+  const watch = on => { watching = on; loop.hidden = play.hidden = on; film.controls = on; run(); show(); };
+  play.onclick = () => { watch(true); film.currentTime = 0; film.focus(); film.play().catch(() => {}); };
+  film.onended = () => { if (document.fullscreenElement) document.exitFullscreen(); watch(false); play.focus({ preventScroll: true }); };
+  show();
+}
 
 /* ---------- how long a letter takes: the same rules as the app ---------- */
 const HOUR = 36e5, rad = d => d * Math.PI / 180, still = matchMedia('(prefers-reduced-motion:reduce)');
