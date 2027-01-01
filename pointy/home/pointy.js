@@ -12,6 +12,16 @@
   steps.forEach(function (s) { seen.observe(s); });
 })();
 
+// "Watch the film" goes to the film that fits the screen and starts it.
+(function () {
+  var link = document.getElementById('watch');
+  if (link) link.addEventListener('click', function () {
+    [].forEach.call(document.querySelectorAll('.film video'), function (v) {
+      if (getComputedStyle(v).display !== 'none') { var p = v.play(); if (p) p.catch(function () {}); }
+    });
+  });
+})();
+
 // The hero: credits fall and pile up. Each one is a row of circles held at fixed distances. Tap one to use it, or throw it with a mouse.
 (function () {
   var hero = document.getElementById('hero'), pile = document.getElementById('pile'), tally = document.getElementById('tally');
