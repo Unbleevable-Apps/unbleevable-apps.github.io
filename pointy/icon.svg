@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FFC2DA"/>
+<rect x="232" y="176" width="560" height="440" rx="64" fill="#FFE27A"/><rect x="232" y="292" width="560" height="440" rx="64" fill="#FF8663"/>
+<path d="M150 452a62 62 0 0 1 62-62h98a62 62 0 0 1 50 25l127 172a31 31 0 0 0 50 0l127-172a62 62 0 0 1 50-25h98a62 62 0 0 1 62 62v290a112 112 0 0 1-112 112H262a112 112 0 0 1-112-112z" fill="#0E3D2F"/></svg>
